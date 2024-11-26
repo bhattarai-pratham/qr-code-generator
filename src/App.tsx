@@ -3,10 +3,7 @@
 import React, { useState } from "react";
 import QRCode from "qrcode";
 import { useDarkMode } from "./hooks/useDarkMode";
-import DarkModeToggle from "./components/DarkModeToggle";
-import QRCodeTypeForm from "./components/QRCodeTypeForm";
-import LoadingSpinner from "./components/LoadingSpinner";
-import QRCodeDisplay from "./components/QRCodeDisplay";
+import { DarkModeToggle, QRCodeTypeForm, LoadingSpinner, QRCodeDisplay } from "./components";
 
 const App: React.FC = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
