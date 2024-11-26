@@ -1,24 +1,32 @@
+// src/components/QRCodeTypeForm/QRCodeTypeSelector.tsx
+
 import React from "react";
 
 interface QRCodeTypeSelectorProps {
   type: string;
-  onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
+  onChange: (type: string) => void;
 }
 
-const QRCodeTypeSelector: React.FC<QRCodeTypeSelectorProps> = ({ type, onChange }) => (
-  <div className="mb-4">
-    <label className="block mb-2 font-bold">Select QR Code Type:</label>
-    <select
-      value={type}
-      onChange={onChange}
-      className="w-full p-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-    >
-      <option value="text">Text</option>
-      <option value="url">URL</option>
-      <option value="phone">Phone</option>
-      <option value="email">Email</option>
-      <option value="wifi">Wi-Fi</option>
-    </select>
+const types = ["text", "url", "phone", "email", "wifi"];
+
+const QRCodeTypeSelector: React.FC<QRCodeTypeSelectorProps> = ({
+  type,
+  onChange,
+}) => (
+  <div className="flex space-x-2 mb-6">
+    {types.map((t) => (
+      <button
+        key={t}
+        onClick={() => onChange(t)}
+        className={`flex-1 py-2 px-4 rounded ${
+          type === t
+            ? "bg-white text-blue-600"
+            : "bg-blue-500 text-white hover:bg-blue-700"
+        }`}
+      >
+        {t.toUpperCase()}
+      </button>
+    ))}
   </div>
 );
 

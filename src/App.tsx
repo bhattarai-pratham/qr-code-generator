@@ -3,7 +3,12 @@
 import React, { useState } from "react";
 import QRCode from "qrcode";
 import { useDarkMode } from "./hooks/useDarkMode";
-import { DarkModeToggle, QRCodeTypeForm, LoadingSpinner, QRCodeDisplay } from "./components";
+import {
+  DarkModeToggle,
+  QRCodeTypeForm,
+  LoadingSpinner,
+  QRCodeDisplay,
+} from "./components";
 
 const App: React.FC = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
@@ -23,14 +28,29 @@ const App: React.FC = () => {
   };
 
   return (
-    <div
-      className={`min-h-screen flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white p-4`}
-    >
+    <div className={`min-h-screen bg-gray-100 dark:bg-gray-900`}>
       <DarkModeToggle isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
-      <h1 className="text-3xl font-bold mb-6">QR Code Generator</h1>
-      <QRCodeTypeForm onGenerate={generateQRCode} loading={loading} />
-      {loading && <LoadingSpinner />}
-      {!loading && qrCodeUrl && <QRCodeDisplay qrCodeUrl={qrCodeUrl} />}
+      <div className="max-w-[1240px] mx-auto">
+        <div className="flex flex-col md:flex-row h-full pt-[200px]">
+          {/* Left Panel */}
+          <div className="w-full md:w-1/2 bg-blue-600 p-6 text-white rounded-[15px] rounded-br-none rounded-tr-none">
+            <h1 className="text-3xl font-bold mb-6">QR Code Generator</h1>
+            <QRCodeTypeForm onGenerate={generateQRCode} loading={loading} />
+          </div>
+
+          {/* Right Panel */}
+          <div className="w-full md:w-1/2 bg-gray-800 p-6 flex items-center justify-center rounded-[15px] rounded-bl-none rounded-tl-none">
+            {loading && <LoadingSpinner />}
+            {!loading && qrCodeUrl ? (
+              <QRCodeDisplay qrCodeUrl={qrCodeUrl} />
+            ) : (
+              <div className="text-center">
+                <p className="text-white text-xl">Generated QR Code Here</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

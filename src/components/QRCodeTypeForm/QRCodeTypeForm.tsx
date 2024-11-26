@@ -18,7 +18,10 @@ interface QRCodeTypeFormProps {
 
 type QRCodeType = "text" | "url" | "phone" | "email" | "wifi";
 
-const QRCodeTypeForm: React.FC<QRCodeTypeFormProps> = ({ onGenerate, loading }) => {
+const QRCodeTypeForm: React.FC<QRCodeTypeFormProps> = ({
+  onGenerate,
+  loading,
+}) => {
   const [type, setType] = useState<QRCodeType>("text");
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<string>("");
@@ -90,16 +93,19 @@ const QRCodeTypeForm: React.FC<QRCodeTypeFormProps> = ({ onGenerate, loading }) 
       setErrors("");
       onGenerate(dataToEncode);
     }
+
   };
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setType(e.target.value as QRCodeType);
+  const handleTypeChange = (selectedType: string) => {
+    setType(selectedType as QRCodeType);
     setFormData({});
     setErrors("");
   };

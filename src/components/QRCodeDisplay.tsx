@@ -7,12 +7,12 @@ interface QRCodeDisplayProps {
 }
 
 const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({ qrCodeUrl }) => (
-  <div className="mt-6 flex flex-col items-center">
-    <img src={qrCodeUrl} alt="Generated QR Code" />
+  <div className="flex flex-col items-center">
+    <img src={qrCodeUrl} alt="Generated QR Code" className="mb-4" />
     <a
       href={qrCodeUrl}
       download="qrcode.png"
-      className="mt-4 text-blue-500 dark:text-blue-400 underline"
+      className="bg-white text-gray-800 py-2 px-4 rounded hover:bg-gray-200"
     >
       Download QR Code
     </a>
