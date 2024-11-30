@@ -1,4 +1,14 @@
-export { default as DarkModeToggle } from "./DarkModeToggle";
-export { default as LoadingSpinner } from "./LoadingSpinner";
-export { default as QRCodeDisplay } from "./QRCodeDisplay";
-export * from "./QRCodeTypeForm";
+
+import DarkModeToggle from "./DarkModeToggle";
+import LoadingSpinner from "./LoadingSpinner";
+import QRCodeDisplay from "./QRCodeDisplay";
+import { QRCodeTypeForm, QRCodeTypeSelector } from "./QRCodeTypeForm";
+
+
+export {
+    DarkModeToggle,
+    LoadingSpinner,
+    QRCodeDisplay,
+    QRCodeTypeForm,
+    QRCodeTypeSelector
+}

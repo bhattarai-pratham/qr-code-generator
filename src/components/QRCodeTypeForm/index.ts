@@ -1,1 +1,9 @@
-export { default as QRCodeTypeForm } from "./QRCodeTypeForm";
+
+import QRCodeTypeForm from "./QRCodeTypeForm";
+import QRCodeTypeSelector from "./QRCodeTypeSelector";
+
+
+export {
+    QRCodeTypeSelector,
+    QRCodeTypeForm
+}
