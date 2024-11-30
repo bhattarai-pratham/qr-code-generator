@@ -7,8 +7,7 @@ const App: React.FC = () => {
   return (
     <div>
     <Routes>
-      <Route path="/home" element={<Homepage />}></Route>
-
+      <Route path="/" element={<Homepage />}></Route>
     </Routes>
     </div>
 
