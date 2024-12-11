@@ -15,7 +15,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ formData, onChange }) => (
         value={formData.email || ""}
         onChange={onChange}
         placeholder="example@example.com"
-        className="w-full p-2 border rounded-md bg-white text-gray-900"
+        className="w-full p-2 border rounded-md bg-[#0F2457] text-[#F5F5F5]"
       />
     </div>
     <div className="mb-4">
@@ -25,7 +25,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ formData, onChange }) => (
         name="subject"
         value={formData.subject || ""}
         onChange={onChange}
-        className="w-full p-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        className="w-full p-2 border rounded-md bg-[#0F2457]  text-[#F5F5F5] "
       />
     </div>
     <div className="mb-4">
@@ -34,7 +34,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ formData, onChange }) => (
         name="body"
         value={formData.body || ""}
         onChange={onChange}
-        className="w-full p-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        className="w-full p-2 border rounded-md bg-[#0F2457]  text-[#F5F5F5] "
       />
     </div>
   </>

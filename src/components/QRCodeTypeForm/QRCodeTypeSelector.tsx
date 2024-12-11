@@ -20,8 +20,8 @@ const QRCodeTypeSelector: React.FC<QRCodeTypeSelectorProps> = ({
         onClick={() => onChange(t)}
         className={`flex-1 py-2 px-4 rounded ${
           type === t
-            ? "bg-white text-blue-600"
-            : "bg-blue-500 text-white hover:bg-blue-700"
+            ? "bg-blue-700 text-[#F5F5F5]"
+            : "bg-blue-500 text-[#F5F5F5] hover:bg-blue-700"
         }`}
       >
         {t.toUpperCase()}

@@ -15,7 +15,7 @@ const PhoneForm: React.FC<PhoneFormProps> = ({ formData, onChange }) => (
         value={formData.phone || ""}
         onChange={onChange}
         placeholder="+1234567890"
-        className="w-full p-2 border rounded-md bg-white text-gray-900"
+        className="w-full p-2 border rounded-md bg-[#0F2457] text-[#F5F5F5]"
       />
     </div>
     <div className="mb-4">
@@ -24,7 +24,7 @@ const PhoneForm: React.FC<PhoneFormProps> = ({ formData, onChange }) => (
         name="message"
         value={formData.message || ""}
         onChange={onChange}
-        className="w-full p-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        className="w-full p-2 border rounded-md bg-[#0F2457] text-[#F5F5F5]"
       />
     </div>
   </>

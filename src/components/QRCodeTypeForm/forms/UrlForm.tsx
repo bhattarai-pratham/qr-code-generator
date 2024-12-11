@@ -14,7 +14,7 @@ const UrlForm: React.FC<UrlFormProps> = ({ formData, onChange }) => (
       value={formData.url || ""}
       onChange={onChange}
       placeholder="https://example.com"
-      className="w-full p-2 border rounded-md bg-white text-gray-900"
+      className="w-full p-2 border rounded-md bg-[#0F2457] text-[#F5F5F5]"
     />
   </div>
 );

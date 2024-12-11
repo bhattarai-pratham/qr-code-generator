@@ -12,7 +12,7 @@ const TextForm: React.FC<TextFormProps> = ({ formData, onChange }) => (
       name="text"
       value={formData.text || ""}
       onChange={onChange}
-      className="w-full p-2 border rounded-md bg-white text-gray-900"
+      className="w-full p-2 border rounded-md bg-[#0F2457] text-[#F5F5F5]"
     />
   </div>
 );

@@ -12,7 +12,7 @@ const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({ qrCodeUrl }) => (
     <a
       href={qrCodeUrl}
       download="qrcode.png"
-      className="bg-white text-gray-800 py-2 px-4 rounded hover:bg-gray-200"
+      className="bg-blue-600 text-[#F5F5F5] py-2 px-4 rounded hover:bg-blue-700"
     >
       Download QR Code
     </a>

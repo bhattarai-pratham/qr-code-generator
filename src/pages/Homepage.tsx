@@ -24,13 +24,13 @@ const Homepage = () => {
 
 
   return (
-    <div className={`min-h-screen bg-[#0F2457]`}>
-      <div className="max-w-[1300px] mx-auto">
+    <div className={`min-h-screen bg-[#0F2457] pt-60`}>
+      <div className="max-w-[1300px] mx-auto ">
 
         
           <div className="flex flex-col md:flex-row h-full">
             {/* Left Panel */}
-            <div className="w-full md:w-1/2 bg-blue-600 p-6 text-white">
+            <div className="w-full md:w-1/2 bg-blue-600 p-6 text-[#F5F5F5]">
               <h1 className="text-3xl font-bold mb-6">QR Code Generator</h1>
               <QRCodeTypeForm onGenerate={generateQRCode} loading={loading} />
             </div>
