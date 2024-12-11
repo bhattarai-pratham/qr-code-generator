@@ -7,6 +7,8 @@ import {
   QRGenerator
 } from "./../components";
 
+import NavBar from "../components/NavBar/NavBar";
+
 const Homepage = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [qrCodeUrl, setQrCodeUrl] = useState("");
@@ -31,7 +33,11 @@ const Homepage = () => {
 
   return (
     <div className={`min-h-screen bg-gray-100 dark:bg-gray-900`}>
+
       <div className="max-w-[1300px] mx-auto">
+        <NavBar isAdvancedView={false} toggleAdvancedView={function (): void {
+          throw new Error("Function not implemented.");
+        } } />
         <div className="flex justify-between pb-[100px]">
           <DarkModeToggle
             isDarkMode={isDarkMode}
