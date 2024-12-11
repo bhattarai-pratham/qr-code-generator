@@ -4,8 +4,7 @@ import { useDarkMode } from "./../hooks/useDarkMode";
 import {
   DarkModeToggle,
   QRCodeTypeForm,
-  LoadingSpinner,
-  QRCodeDisplay,
+  QRGenerator
 } from "./../components";
 
 const Homepage = () => {
@@ -65,16 +64,7 @@ const Homepage = () => {
             </div>
 
             {/* Right Panel */}
-            <div className="w-full md:w-1/2 bg-gray-800 p-6 flex items-center justify-center">
-              {loading && <LoadingSpinner />}
-              {!loading && qrCodeUrl ? (
-                <QRCodeDisplay qrCodeUrl={qrCodeUrl} />
-              ) : (
-                <div className="text-center">
-                  <p className="text-white text-xl">Generated QR Code Here</p>
-                </div>
-              )}
-            </div>
+            <QRGenerator   loading={loading} qrCodeUrl={qrCodeUrl}  />
           </div>
         )}
       </div>
@@ -83,3 +73,6 @@ const Homepage = () => {
 };
 
 export default Homepage;
+
+    
+  

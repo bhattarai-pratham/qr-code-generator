@@ -3,6 +3,7 @@ import LoadingSpinner from "./LoadingSpinner";
 import QRCodeDisplay from "./QRCodeDisplay";
 import { QRCodeTypeForm, QRCodeTypeSelector } from "./QRCodeTypeForm";
 import { DarkModeToggle, AdvancedViewToggle} from "./Toggles"
+import QRGenerator from "./QRGenerator";
 
 
 export {
@@ -11,5 +12,6 @@ export {
     LoadingSpinner,
     QRCodeDisplay,
     QRCodeTypeForm,
-    QRCodeTypeSelector
+    QRCodeTypeSelector,
+    QRGenerator
 }

@@ -142,7 +142,7 @@ const QRCodeTypeForm: React.FC<QRCodeTypeFormProps> = ({
       <button
         onClick={handleGenerate}
         disabled={loading}
-        className={`bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition w-full ${
+        className={`bg-blue-800 text-white py-2 px-4 rounded hover:bg-blue-400 transition w-full ${
           loading ? "opacity-50 cursor-not-allowed" : ""
         }`}
       >
