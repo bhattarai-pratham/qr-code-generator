@@ -14,7 +14,7 @@ const WifiForm: React.FC<WifiFormProps> = ({ formData, onChange }) => (
         name="ssid"
         value={formData.ssid || ""}
         onChange={onChange}
-        className="w-full p-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        className="w-full p-2 border rounded-md bg-white  text-gray-900"
       />
     </div>
     <div className="mb-4">
@@ -24,7 +24,7 @@ const WifiForm: React.FC<WifiFormProps> = ({ formData, onChange }) => (
         name="password"
         value={formData.password || ""}
         onChange={onChange}
-        className="w-full p-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        className="w-full p-2 border rounded-md bg-white  text-gray-900"
       />
     </div>
     <div className="mb-4">
@@ -33,7 +33,7 @@ const WifiForm: React.FC<WifiFormProps> = ({ formData, onChange }) => (
         name="encryption"
         value={formData.encryption || "nopass"}
         onChange={onChange}
-        className="w-full p-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        className="w-full p-2 border rounded-md bg-white  text-gray-900"
       >
         <option value="WPA">WPA/WPA2</option>
         <option value="WEP">WEP</option>
