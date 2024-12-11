@@ -29,7 +29,7 @@ const Homepage = () => {
   };
 
   return (
-    <div className={`min-h-screen bg-gray-100 dark:bg-gray-900`}>
+    <div className={`min-h-screen`}>
       <div className="max-w-[1300px] mx-auto">
 
         {/* Pass the state and function to NavBar */}
