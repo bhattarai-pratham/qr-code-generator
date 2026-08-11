@@ -1,4 +1,18 @@
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* v3 `darkMode: "class"` equivalent — toggled by useDarkMode() on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --animate-gradient: gradient 15s ease infinite;
+
+  @keyframes gradient {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
