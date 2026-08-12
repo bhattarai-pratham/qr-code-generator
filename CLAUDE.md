@@ -47,3 +47,14 @@ Two rules that look arbitrary but are not:
 **Icons are authored.** `src/components/Symbols.tsx` holds the five care-symbol stamps: 28px square viewBox, 1.5px stroke, square caps, no fills. A sixth QR type needs a sixth glyph in that grammar — no icon library, no emoji.
 
 **Barrel exports.** `src/components/index.ts` and `src/pages/index.ts` re-export; import from the barrel to match surrounding code.
+
+## Keep the docs current
+
+`PRODUCT.md`, `DESIGN.md` and this file are part of the deliverable, not a write-up done afterwards. **Every change that touches what they describe updates them in the same commit as the code** — no "I'll document it later".
+
+- A component added, removed, or restyled → its entry in `DESIGN.md` §Components, plus any token, typography, or layout section that named it. Deleting a component means deleting its section, not leaving it as history.
+- A product decision (a feature cut, a constraint settled, copy that states a real property) → a dated line in `PRODUCT.md`. Dates are absolute, never "today".
+- An architectural rule a future editor could break unknowingly (state ownership, a load-bearing hack, a file that must change in pairs) → this file.
+- `.impeccable/` is local design-skill state and is gitignored. Nothing in it counts as documentation; if a decision matters, it belongs in `PRODUCT.md` or `DESIGN.md`.
+
+If a change makes a documented rule false, fix the rule in the same pass. A doc that lies is worse than no doc.
