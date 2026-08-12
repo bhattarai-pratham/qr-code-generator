@@ -3,16 +3,178 @@
 /* v3 `darkMode: "class"` equivalent — toggled by useDarkMode() on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --animate-gradient: gradient 15s ease infinite;
+/* Two widths of one superfamily, the way a real care label is set:
+   the narrow cut is everything the label prints, the regular cut is
+   everything the visitor writes. */
+@font-face {
+  font-family: 'Archivo Narrow';
+  src: url('./assets/fonts/archivo-narrow-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
-  @keyframes gradient {
-    0%,
-    100% {
-      background-position: 0% 50%;
+@font-face {
+  font-family: 'Archivo';
+  src: url('./assets/fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Light — a white satin tag on a table. Ratios measured, see DESIGN.md. */
+  --color-ground: #e4e2dc;
+  --color-satin: #f7f6f3;
+  --color-well: #ffffff;
+  --color-ink: #141410;
+  --color-thread: #6a6c66;
+  --color-edge: #8a8880;
+  --color-rule: #cfcdc6;
+  --color-selvedge: #c8221a;
+  /* Deliberately not redefined under .dark: it only ever sits on the mark
+     plate, which is pure white in both themes. */
+  --color-mark-note: #6a6c66;
+
+  --font-print: 'Archivo Narrow', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Archivo', system-ui, sans-serif;
+
+  /* One band of tag. Every vertical gap is a fraction or multiple of it. */
+  --spacing-band: 32px;
+
+  --breakpoint-md: 900px;
+
+  /* The mark is printed, not faded in: it lands from slightly over-size. */
+  --animate-print: print 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  /* Ink set into the plate: it lands soft and over-size, then bites. */
+  @keyframes print {
+    from {
+      opacity: 0;
+      filter: blur(2.5px);
+      transform: scale(1.035);
     }
-    50% {
-      background-position: 100% 50%;
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
     }
+  }
+}
+
+/* Dark — the same tag woven in black. Real tags ship both ways; this is not
+   an inversion of the light theme but the other stock, printed white. */
+.dark {
+  --color-ground: #08080a;
+  --color-satin: #17171a;
+  --color-well: #202027;
+  --color-ink: #f2f1ec;
+  --color-thread: #9c9e98;
+  --color-edge: #75757d;
+  --color-rule: #34343a;
+  --color-selvedge: #ff4438;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-ground);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-hand);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* A tag is cut, not rounded. */
+  * {
+    border-radius: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-selvedge);
+    color: var(--color-satin);
+  }
+}
+
+/* Everything the label itself says: narrow, uppercase, tracked, tabular. */
+@utility print {
+  font-family: var(--font-print);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The stitched selvedge: red thread running the full height of both edges.
+   Drawn, not textured — a dashed line at a fixed 8px pitch. */
+@utility stitch {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-selvedge) 0 5px,
+    transparent 5px 9px
+  );
+}
+
+/* The head seam: the same thread, run across the top edge, where a tag is
+   folded and sewn to the garment. */
+@utility seam {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-selvedge) 0 5px,
+    transparent 5px 9px
+  );
+}
+
+/* Registration marks in the corners of an unprinted plate. */
+@utility register {
+  background-image:
+    linear-gradient(to right, var(--color-edge) 0 10px, transparent 10px),
+    linear-gradient(to bottom, var(--color-edge) 0 10px, transparent 10px),
+    linear-gradient(to left, var(--color-edge) 0 10px, transparent 10px),
+    linear-gradient(to bottom, var(--color-edge) 0 10px, transparent 10px),
+    linear-gradient(to right, var(--color-edge) 0 10px, transparent 10px),
+    linear-gradient(to top, var(--color-edge) 0 10px, transparent 10px),
+    linear-gradient(to left, var(--color-edge) 0 10px, transparent 10px),
+    linear-gradient(to top, var(--color-edge) 0 10px, transparent 10px);
+  background-size:
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px;
+  background-position:
+    left top,
+    left top,
+    right top,
+    right top,
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

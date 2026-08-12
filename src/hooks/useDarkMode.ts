@@ -1,22 +1,29 @@
 // src/hooks/useDarkMode.ts
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-const getStoredDarkMode = () => localStorage.getItem("darkMode") === "true";
+const STORAGE_KEY = "darkMode";
+
+const getInitialDarkMode = () => {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored !== null) return stored === "true";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+};
 
 export const useDarkMode = () => {
-  const [isDarkMode, setIsDarkMode] = useState(getStoredDarkMode);
+  const [isDarkMode, setIsDarkMode] = useState(getInitialDarkMode);
 
-  const toggleDarkMode = () => {
-    const newMode = !isDarkMode;
-    setIsDarkMode(newMode);
-    localStorage.setItem("darkMode", newMode.toString());
+  const setDarkMode = (next: boolean) => {
+    setIsDarkMode(next);
+    localStorage.setItem(STORAGE_KEY, next.toString());
   };
+
+  const toggleDarkMode = () => setDarkMode(!isDarkMode);
 
   // Keep the DOM in sync with the current mode
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
   }, [isDarkMode]);
 
-  return { isDarkMode, toggleDarkMode };
+  return { isDarkMode, setDarkMode, toggleDarkMode };
 };
