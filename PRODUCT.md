@@ -52,7 +52,7 @@ Technical constraints:
 - **No accounts, no auth, no tracking, no analytics, no stored history.**
 - **Free with no paywall and no premium tier.** Do not invent pricing, upsells, or gated features.
 - Stack: React 19, TypeScript, Vite, Tailwind CSS v4 (`@theme` / `@custom-variant` config in `src/index.css`, no `tailwind.config`), React Router v7.
-- Static-hostable build output.
+- Static-hostable build output. Deployed to GitHub Pages from a workflow on `main` (added 2026-08-12), served from the `/qr-code-generator/` subpath — the no-backend constraint means a static host is all this ever needs.
 
 Explicitly undecided:
 
