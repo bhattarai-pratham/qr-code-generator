@@ -9,9 +9,17 @@ npm run dev      # Vite dev server
 npm run build    # tsc -b (typecheck, project refs) then vite build
 npm run lint     # eslint over the repo
 npm run preview  # serve the built dist/
+
+npm run build:pages  # same build, but with base=/qr-code-generator/ for GitHub Pages
 ```
 
 No test runner is configured — there are no tests and no test command.
+
+## Deployment
+
+GitHub Pages, from `.github/workflows/deploy.yml` on every push to `main` (or via workflow dispatch). The workflow runs `npm ci`, `npm run lint`, `npm run build:pages`, and publishes `dist/` — there is no `gh-pages` branch and no committed build output.
+
+The site is served from a **subpath** (`/qr-code-generator/`), which is why `vite.config.ts` sets `base` under `--mode pages` and `BrowserRouter` takes `basename={import.meta.env.BASE_URL}`. Both must move together if the repo is renamed or a custom domain is added; a mismatch ships a blank page with 404s on every asset.
 
 ## Product constraints
 
