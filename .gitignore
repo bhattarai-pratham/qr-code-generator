@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 *.code-workspace
+
+# Impeccable design-skill state (local only)
+.impeccable/
