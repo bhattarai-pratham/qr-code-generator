@@ -63,6 +63,8 @@ Also settled on 2026-08-12, in a live pass over the built surface: the **composi
 
 Settled on 2026-08-12: the `/testing` route was scaffolding and has been deleted; the "by Vi" byline was not a commitment and has been removed. An over-capacity payload is now caught where it is thrown and reported under the offending field ("That is more than one code can hold. Shorten it and the card will punch again."), with the code well left unpunched.
 
+Settled on 2026-08-13: the project is licensed **MIT** (`LICENSE`), and the repository's README was rewritten as its front door — what the tool is, the client-side property, screenshots of both stocks, how to run it, and how it deploys. The README states no usage numbers, testimonials, or social proof, because there are none.
+
 ## Evidence on Hand
 
 None. There are no users, testimonials, customer logos, usage numbers, press mentions, case studies, or benchmarks. Future work must not fabricate any of them — no "trusted by X people", no invented review quotes, no fake scan counts.
