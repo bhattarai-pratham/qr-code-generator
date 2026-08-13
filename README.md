@@ -8,10 +8,8 @@
 [![TypeScript](https://img.shields.io/badge/typescript-strict-black.svg)](https://www.typescriptlang.org)
 
 A free QR code generator for text, links, phone numbers, email, and wifi. Pick a type,
-fill a short form, and the code renders as you type — there is no Generate button and no
-account. Everything runs in the browser: nothing you type, **including wifi passwords**, is
-sent anywhere. The result is a static code that keeps working forever — no tracking
-redirect, no expiry, no rate limit behind a paywall.
+fill a short form, and the code renders as you type. Everything runs in the browser: nothing you type, **including wifi passwords**, is
+sent anywhere. The result is a static code that keeps working forever.
 
 **→ [Live site](https://bhattarai-pratham.github.io/qr-code-generator/)**
 
@@ -91,35 +89,6 @@ src/
   types.ts                the QRCodeType union and the field-spec map forms are built from
   index.css               the whole design system: @theme tokens, dark block, utilities
 ```
-
-## Deployment
-
-GitHub Pages, from [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every
-push to `main` (or via workflow dispatch). The workflow runs `npm ci`, `npm run lint`,
-`npm run build:pages`, and publishes `dist/`. There is no `gh-pages` branch and no
-committed build output.
-
-The site is served from the **`/qr-code-generator/` subpath**, which is why
-`vite.config.ts` sets `base` under `--mode pages` and `BrowserRouter` takes
-`basename={import.meta.env.BASE_URL}`. If you fork this, rename the repo, or add a custom
-domain, both must move together — a mismatch ships a blank page with 404s on every asset.
-
-## Adding a QR type
-
-Two files: add the variant to the `QRCodeType` union, the `QR_TYPES` field-spec map, and
-`QR_TYPE_ORDER` in `src/types.ts`, then handle it in the `buildPayload` switch in
-`src/utils/payload.ts`. Forms are generated from the field specs, so there is no per-type
-form component to write. A new type also needs a sixth glyph in `src/components/Symbols.tsx`,
-drawn in the same grammar (28 px viewBox, 1.5 px stroke, square caps, no fills).
-
-See [CLAUDE.md](CLAUDE.md) for the rest of the conventions.
-
-## Documentation
-
-- [PRODUCT.md](PRODUCT.md) — what the product is for, and the decisions that are settled.
-- [DESIGN.md](DESIGN.md) — the visual system: tokens, measured contrast ratios, components.
-- [CLAUDE.md](CLAUDE.md) — architecture notes and the rules a future editor could break unknowingly.
-
 ## License
 
 [MIT](LICENSE) © 2026 Pratham Bhattarai
