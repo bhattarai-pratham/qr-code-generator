@@ -26,3 +26,8 @@ dist-ssr
 
 # Impeccable design-skill state (local only)
 .impeccable/
+
+# Working docs (local only)
+PRODUCT.md
+DESIGN.md
+CLAUDE.md
