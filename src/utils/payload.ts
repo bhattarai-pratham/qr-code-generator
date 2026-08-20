@@ -19,11 +19,24 @@ const fail = (field: string, error: string): Payload => ({ data: null, error, fi
 /** Wifi's format escapes backslash, semicolon, comma, colon and quote. */
 const escapeWifi = (value: string) => value.replace(/([\\;,:"])/g, "\\$1");
 
+/* A QR code is scanned by a stranger's phone, so the schemes it may carry are an
+   allowlist, not whatever parses. `javascript:` and `data:` URLs encode fine and
+   are hostile on arrival; they are rejected here rather than printed. */
+const SAFE_SCHEMES = ["http:", "https:", "mailto:", "tel:", "sms:"];
+
 /** "example.com/pricing" is what people type; https:// is what they mean. */
 const normaliseUrl = (raw: string) => {
   if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return raw;
   if (/^[^\s/]+\.[^\s/]{2,}/.test(raw)) return `https://${raw}`;
   return raw;
+};
+
+const hasSafeScheme = (url: string) => {
+  try {
+    return SAFE_SCHEMES.includes(new URL(url).protocol.toLowerCase());
+  } catch {
+    return false;
+  }
 };
 
 export const isBlank = (type: QRCodeType, formData: Record<string, string>) =>
@@ -46,6 +59,8 @@ export const buildPayload = (
       if (!raw) return empty;
       const url = normaliseUrl(raw);
       if (!isValidURL(url)) return fail("url", "That is not a web address yet. Try example.com.");
+      if (!hasSafeScheme(url))
+        return fail("url", "Only web, mail, and phone addresses can be printed here.");
       return { ...empty, data: url, note: url === raw ? null : url };
     }
 

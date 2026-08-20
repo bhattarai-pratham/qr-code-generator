@@ -2,7 +2,7 @@
 
 **A care label that prints a scannable mark while you type.**
 
-[![Deploy to GitHub Pages](https://github.com/bhattarai-pratham/qr-code-generator/actions/workflows/deploy.yml/badge.svg)](https://github.com/bhattarai-pratham/qr-code-generator/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/bhattarai-pratham/qrcode-generator/actions/workflows/deploy.yml/badge.svg)](https://github.com/bhattarai-pratham/qrcode-generator/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
 [![React 19](https://img.shields.io/badge/react-19-black.svg)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/typescript-strict-black.svg)](https://www.typescriptlang.org)
@@ -11,7 +11,7 @@ A free QR code generator for text, links, phone numbers, email, and wifi. Pick a
 fill a short form, and the code renders as you type. Everything runs in the browser: nothing you type, **including wifi passwords**, is
 sent anywhere. The result is a static code that keeps working forever.
 
-**→ [Live site](https://bhattarai-pratham.github.io/qr-code-generator/)**
+**→ [Live site](https://bhattarai-pratham.github.io/qrcode-generator/)**
 
 ## Screenshots
 
@@ -51,8 +51,8 @@ variants, and composite utilities live in `src/index.css`.
 Requires **Node 22** (the version the deploy workflow uses).
 
 ```bash
-git clone https://github.com/bhattarai-pratham/qr-code-generator.git
-cd qr-code-generator
+git clone https://github.com/bhattarai-pratham/qrcode-generator.git
+cd qrcode-generator
 npm install
 npm run dev
 ```
@@ -65,7 +65,7 @@ The dev server prints a local URL (http://localhost:5173 by default).
 | --- | --- |
 | `npm run dev` | Vite dev server with HMR. |
 | `npm run build` | `tsc -b` (typecheck, project refs) then `vite build` into `dist/`. |
-| `npm run build:pages` | Same build with `--mode pages`, which sets the `/qr-code-generator/` base path. |
+| `npm run build:pages` | Same build with `--mode pages`, which sets the `/qrcode-generator/` base path. |
 | `npm run lint` | ESLint over the repo. |
 | `npm run preview` | Serve the built `dist/` locally. |
 
